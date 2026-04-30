@@ -1,4 +1,3 @@
-<!-- DEMO — Diseño conceptual por LhabiaStudio. No autorizado para uso comercial -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -32,7 +31,7 @@
       --rl-night-mid:      #231E17;
 
       --rl-text:           #1A1510;
-      --rl-text-60:        rgba(26,21,16,0.60);
+      --rl-text-60:        rgba(26,21,16,0.72);
       --rl-text-35:        rgba(26,21,16,0.35);
       --rl-border:         rgba(140,74,48,0.14);
       --rl-border-lt:      rgba(140,74,48,0.08);
@@ -200,7 +199,6 @@
 
     /* Mobile nav drawer */
     .nav-drawer {
-      display: none;
       position: fixed;
       inset: 60px 0 0 0;
       background: var(--rl-paper);
@@ -209,8 +207,17 @@
       flex-direction: column;
       gap: 1.5rem;
       border-top: 1px solid var(--rl-border);
+      display: flex;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
-    .nav-drawer.open { display: flex; }
+    .nav-drawer.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
     .nav-drawer a {
       font-family: var(--rl-ff-b);
       font-size: 0.9rem;
@@ -1266,6 +1273,15 @@
           hb.setAttribute('aria-label', 'Abrir menú');
         });
       });
+
+      // Close drawer on scroll
+      window.addEventListener('scroll', () => {
+        if (drw.classList.contains('open')) {
+          drw.classList.remove('open');
+          hb.setAttribute('aria-expanded', 'false');
+          hb.setAttribute('aria-label', 'Abrir menú');
+        }
+      }, { passive: true });
     }
 
     // Intersection reveal
